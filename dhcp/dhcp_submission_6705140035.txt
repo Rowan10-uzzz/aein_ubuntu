@@ -1,33 +1,39 @@
 ===BEGIN DHCP SUBMISSION===
 student_id: 6705140035
-timestamp: 2026-09-08T07:27:02Z
+timestamp: 2026-09-22T07:38:48Z
 hostname: ubuntu
 ---[dhcpd.conf]---
-# Global settings
-default-lease-time 600;
-max-lease-time 7200;
+default-lease-time 86400;
+max-lease-time 86400;
 authoritative;
 
-# Subnet declaration
-subnet 192.168.1.0 netmask 255.255.255.0 {
-  range 192.168.1.100 192.168.1.200;
-  option routers 192.168.1.1;
+# Interface network declaration (required for container startup)
+subnet 172.30.1.0 netmask 255.255.255.0 {
+}
+
+# Your assigned subnet
+subnet 192.168.41.0 netmask 255.255.255.0 {
+  range 192.168.41.56 192.168.41.156;
+  option routers 192.168.41.1;
   option subnet-mask 255.255.255.0;
   option domain-name-servers 8.8.8.8, 8.8.4.4;
-  option domain-name "lab.local";
+
+  host reserved-host {
+    hardware ethernet 52:54:00:b5:6c:64;
+    fixed-address 192.168.41.227;
+  }
 }
 ---[config syntax test: dhcpd -t]---
 Internet Systems Consortium DHCP Server 4.4.3-P1
 Copyright 2004-2022 Internet Systems Consortium.
 All rights reserved.
 For info, please visit https://www.isc.org/software/dhcp/
+WARNING: Host declarations are global.  They are not limited to the scope you declared them in.
 Config file: /etc/dhcp/dhcpd.conf
 Database file: /var/lib/dhcp/dhcpd.leases
 PID file: /var/run/dhcpd.pid
 ---[service status]---
-failed
-inactive
-inactive/unknown
+active
 ---[integrity]---
-conf_sha256: 4a83362fbd30fc5b46e29c43233fc1d10e3dc87ffdc04cc89aedfcdc824d74d6
+conf_sha256: d3f4f047c1397cffcb33a233c1d774f5ae30c16285c8be462e0b43690887ce76
 ===END DHCP SUBMISSION===
